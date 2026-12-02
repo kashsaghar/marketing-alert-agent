@@ -7,6 +7,7 @@ small set of rules. A single day can trigger more than one rule.
 """
 from dataclasses import asdict, dataclass
 
+import numpy as np
 import pandas as pd
 
 BASELINE_WINDOW = 14
@@ -30,7 +31,17 @@ class Alert:
     pct_change: float
 
     def to_dict(self) -> dict:
-        return asdict(self)
+        # numpy scalars (e.g. int64 from leads/visits columns) aren't JSON-native;
+        # left alone, json.dump silently stringifies them via default=str, which
+        # mixes str and float within the same "actual" field across alert rows
+        # and breaks the dashboard's Arrow conversion. Cast to plain Python types.
+        d = asdict(self)
+        for field in ("actual", "expected", "pct_change"):
+            if isinstance(d[field], np.integer):
+                d[field] = int(d[field])
+            elif isinstance(d[field], np.floating):
+                d[field] = float(d[field])
+        return d
 
 
 def _trailing_baseline(series: pd.Series) -> pd.Series:

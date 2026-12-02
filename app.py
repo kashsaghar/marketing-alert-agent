@@ -101,17 +101,17 @@ def main():
 
     col1, col2, col3 = st.columns(3)
     with col1:
-        st.plotly_chart(metric_chart(df_client, alert_dates, "ad_spend", "Ad Spend ($)"), use_container_width=True)
+        st.plotly_chart(metric_chart(df_client, alert_dates, "ad_spend", "Ad Spend ($)"), width='stretch')
     with col2:
-        st.plotly_chart(metric_chart(df_client, alert_dates, "leads", "Leads"), use_container_width=True)
+        st.plotly_chart(metric_chart(df_client, alert_dates, "leads", "Leads"), width='stretch')
     with col3:
-        st.plotly_chart(metric_chart(df_client, alert_dates, "website_visits", "Website Visits"), use_container_width=True)
+        st.plotly_chart(metric_chart(df_client, alert_dates, "website_visits", "Website Visits"), width='stretch')
 
     st.subheader("Alerts")
     if not alerts_client:
         st.info("No alerts for this client.")
     else:
-        st.dataframe(format_alerts_table(alerts_client), use_container_width=True, hide_index=True)
+        st.dataframe(format_alerts_table(alerts_client), width='stretch', hide_index=True)
 
 
 if __name__ == "__main__":
